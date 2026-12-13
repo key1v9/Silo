@@ -1,28 +1,63 @@
-# Silo
+<p align="center">
+  <img src="assets/icon.svg" width="88" height="88" alt="">
+</p>
 
-A floating Pomodoro timer for macOS 14 or newer. Built with SwiftUI and AppKit, with no third-party dependencies.
+<h1 align="center">Silo</h1>
 
-## Build and launch
+<p align="center">
+  A floating Pomodoro timer for macOS.<br>
+  Keep an eye on the clock without leaving the app you’re working in.
+</p>
 
-Install the Xcode Command Line Tools, then run these commands from the project root.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#your-first-session">Your first session</a> ·
+  <a href="#spotify">Spotify</a> ·
+  <a href="https://github.com/key1v9/silo/issues">Report an issue</a>
+</p>
+
+![Silo’s floating countdown above the expanded panel, showing the third focus round, the next break, and two tasks](assets/silo.png)
+
+Silo sits above your windows as a small countdown. Drag it out of the way, click the time to open your tasks, or hide it from the menu bar while the clock keeps running. There’s no Dock icon, account, or subscription.
+
+## Install
+
+You’ll need **macOS 14 or later**, the Xcode Command Line Tools, and access to this repository. If you don’t have the tools yet, run `xcode-select --install` and finish the installer first.
 
 ```sh
+git clone https://github.com/key1v9/silo.git
+cd silo
 ./build.sh
 open .build/Silo.app
 ```
 
-The build runs the session tests and produces a locally signed app for the current Mac. To install it, quit any running copy and copy the app into your Applications folder.
+The script runs the session tests, builds the app for your Mac, and signs it locally. To keep Silo in Applications, quit it from the menu bar, run `open .build`, and drag **Silo.app** into **Applications**.
 
-## Using Silo
+## Your first session
 
-- Drag the countdown to move it. Click the time or chevron to toggle the panel. Escape or clicking another app collapses it.
-- Press play to start. A break starts automatically after each focus round. Start the next round manually. After four rounds and the last break, the cycle resets.
-- Use the gear for 25/5, 50/10, custom durations and sound. Applying durations resets the cycle. Press Stop twice to reset without changing durations.
-- Enter a task and press Return. Tasks persist across rounds until removed.
-- Use the timer in the menu bar to hide, restore, center or quit Silo. Hiding keeps the timer running. Quitting silences chimes. Running sessions use a saved deadline, so elapsed time still counts when you reopen Silo.
+Press **Play** to start 25 minutes of focus. A five-minute break starts automatically when the timer ends. Press **Play** when you’re ready for the next round. The four dots track your progress and reset after the fourth break.
+
+| Action | How |
+| --- | --- |
+| Move the timer | Drag the countdown. |
+| Open or close the panel | Click the time or chevron. Clicking another app also closes it. |
+| Add a task | Type in **Tasks** and press **Return**. Tasks stay until you remove them. |
+| Change the rhythm | Click the gear for 25/5, 50/10, custom durations, or the chime setting. Applying durations resets the cycle. |
+| Reset the cycle | Click **Stop**, then **Reset?** to confirm. |
+| Find a hidden timer | Click the timer icon in the menu bar and choose **Center timer**. |
+
+Silo saves the end time of a running session. Time still counts while your Mac sleeps or Silo is closed. Pause first if you want to pick up exactly where you left off.
 
 ## Spotify
 
-Open the Spotify desktop app to reveal Music. Select Connect Spotify and allow macOS Automation access for Silo. Silo can display track details and artwork, skip tracks and toggle playback. Spotify handles streaming. Disconnect in Silo settings to stop polling. Timer controls are independent of music playback.
+Open the Spotify desktop app to reveal **Music**. Click **Connect Spotify** and allow Silo to control Spotify when macOS asks. You can see the current track, pause playback, or skip a song without leaving your work.
 
-Sessions, preferences and tasks stay in local macOS defaults. Silo does not track app usage or calculate focus scores. When connected, cover art loads from the URL supplied by Spotify.
+Spotify handles playback independently of the timer. To stop Silo from checking the current track, open the gear menu and select **Disconnect Spotify**.
+
+## Privacy
+
+Session state, tasks, and preferences stay on your Mac. Silo doesn’t track which apps you use or score your focus. The timer works offline. When Spotify is connected, Silo loads album artwork from the URL Spotify provides.
+
+---
+
+Built with SwiftUI and AppKit. No third-party dependencies.
