@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Silo</string>
+<key>CFBundleIconFile</key><string>Silo.icns</string>
+<key>CFBundleName</key><string>Silo</string>
+<key>CFBundleIdentifier</key><string>local.silo.pomodoro</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>Silo uses Spotify to show your current song and control playback.</string>
+</dict></plist>
