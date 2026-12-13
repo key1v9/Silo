@@ -13,11 +13,31 @@ fi
 swiftc "${flags[@]}" Sources/Session.swift Tests/main.swift -o .build/tests
 .build/tests
 app=.build/Silo.app
+if [[ ${1:-} == --dmg ]]; then
+  stage=$(mktemp -d .build/release.XXXXXX)
+  trap 'rm -rf "$stage"' EXIT
+  app="$stage/Silo.app"
+fi
 mkdir -p "$app/Contents/MacOS"
 cp Info.plist "$app/Contents/"
-swiftc "${flags[@]}" Sources/*.swift -o "$app/Contents/MacOS/Silo"
+binary="$app/Contents/MacOS/Silo"
+if [[ ${1:-} == --dmg ]]; then
+  for arch in arm64 x86_64; do
+    swiftc "${flags[@]:2}" -target "$arch-apple-macos14.0" -O Sources/*.swift -o ".build/Silo-$arch"
+  done
+  lipo -create .build/Silo-arm64 .build/Silo-x86_64 -output "$binary"
+else
+  swiftc "${flags[@]}" Sources/*.swift -o "$binary"
+fi
 mkdir -p "$app/Contents/Resources"
 swiftc "${flags[@]}" Tools/Icon.swift -o .build/icon
 .build/icon
 iconutil -c icns .build/Silo.iconset -o "$app/Contents/Resources/Silo.icns"
 codesign --force --sign - "$app"
+codesign --verify --strict "$app"
+if [[ ${1:-} == --dmg ]]; then
+  ln -s /Applications "$stage/Applications"
+  hdiutil create -ov -volname Silo -srcfolder "$stage" -fs HFS+ -format UDZO .build/Silo.dmg
+  hdiutil verify .build/Silo.dmg
+  (cd .build && shasum -a 256 Silo.dmg > Silo.dmg.sha256)
+fi

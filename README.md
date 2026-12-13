@@ -13,7 +13,7 @@
   <a href="#install">Install</a> ·
   <a href="#your-first-session">Your first session</a> ·
   <a href="#spotify">Spotify</a> ·
-  <a href="https://github.com/key1v9/silo/issues">Report an issue</a>
+  <a href="https://github.com/key1v9/Silo/issues">Report an issue</a>
 </p>
 
 ![Silo’s floating countdown above the expanded panel, showing the third focus round, the next break, and two tasks](assets/silo.png)
@@ -22,16 +22,33 @@ Silo sits above your windows as a small countdown. Drag it out of the way, click
 
 ## Install
 
-You’ll need **macOS 14 or later**, the Xcode Command Line Tools, and access to this repository. If you don’t have the tools yet, run `xcode-select --install` and finish the installer first.
+**macOS 14 or later · Apple silicon and Intel**
+
+The download is locally signed and hasn’t been notarized by Apple. macOS may block the first launch. Review [Apple’s guidance on opening apps](https://support.apple.com/en-us/102445) or build from source below.
+
+1. [Download Silo.dmg](https://github.com/key1v9/Silo/releases/latest/download/Silo.dmg) and open it.
+2. Drag **Silo** into **Applications**, then eject the disk image.
+3. Open **Silo** from Applications. Look for the timer near the top of your screen.
+
+[Release notes and SHA-256 checksum](https://github.com/key1v9/Silo/releases/latest)
+
+<details>
+<summary>Build from source</summary>
+
+Install the Xcode Command Line Tools with `xcode-select --install` if you don’t already have them. Then run the following commands.
 
 ```sh
-git clone https://github.com/key1v9/silo.git
-cd silo
+git clone https://github.com/key1v9/Silo.git
+cd Silo
 ./build.sh
 open .build/Silo.app
 ```
 
 The script runs the session tests, builds the app for your Mac, and signs it locally. To keep Silo in Applications, quit it from the menu bar, run `open .build`, and drag **Silo.app** into **Applications**.
+
+To package a universal disk image, run `./build.sh --dmg`. The image and checksum are written to `.build/`.
+
+</details>
 
 ## Your first session
 
