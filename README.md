@@ -57,7 +57,7 @@ Press **Play** to start 25 minutes of focus. A five-minute break starts automati
 | Action | How |
 | --- | --- |
 | Move the timer | Drag the countdown. |
-| Open or close the panel | Click the time or chevron. Clicking another app also closes it. |
+| Open or close the panel | Click the time or chevron. The panel stays open when you switch apps. Press Esc while Silo has focus to close it. |
 | Add a task | Type in **Tasks** and press **Return**. Tasks stay until you remove them. |
 | Change the rhythm | Click the gear for 25/5, 50/10, custom durations, or the chime setting. Applying durations resets the cycle. |
 | Reset the cycle | Click **Stop**, then **Reset?** to confirm. |

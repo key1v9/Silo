@@ -41,7 +41,6 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     lazy var pill = Panel(Pill(m: m, player: m.spotify), width: 184, height: 34)
     lazy var detail = Panel(Detail(m: m, player: m.spotify), width: 352, height: 354)
     let status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    var outside: Any?
     var dragStart: (NSPoint, NSPoint)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -123,14 +122,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     detail.animator().alphaValue = 1
                 }
             }
-            if outside == nil {
-                outside = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-                    self?.m.expand(false)
-                }
-            }
         } else {
             detail.orderOut(nil)
-            if let outside { NSEvent.removeMonitor(outside); self.outside = nil }
         }
     }
 
