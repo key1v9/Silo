@@ -44,7 +44,7 @@ cd Silo
 open .build/Silo.app
 ```
 
-The script runs the session tests, builds the app for your Mac, and signs it locally. To keep Silo in Applications, quit it from the menu bar, run `open .build`, and drag **Silo.app** into **Applications**.
+The script runs the session and playback tests, builds the app for your Mac, and signs it locally. To keep Silo in Applications, quit it from the menu bar, run `open .build`, and drag **Silo.app** into **Applications**.
 
 To package a universal disk image, run `./build.sh --dmg`. The image and checksum are written to `.build/`.
 
@@ -67,7 +67,7 @@ Silo saves the end time of a running session. Time still counts while your Mac s
 
 ## Spotify
 
-Open the Spotify desktop app to reveal **Music**. Click **Connect Spotify** and allow Silo to control Spotify when macOS asks. You can see the current track, pause playback, or skip a song without leaving your work.
+Open the Spotify desktop app to reveal **Music**. Click **Connect Spotify** and allow Silo to control Spotify when macOS asks. You can see the current track, elapsed time and duration, pause or resume playback, or skip a song without leaving your work.
 
 Spotify handles playback independently of the timer. To stop Silo from checking the current track, open the gear menu and select **Disconnect Spotify**.
 
