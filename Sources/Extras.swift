@@ -52,23 +52,48 @@ struct Artwork: View {
     }
 }
 
+private struct TrackProgress: View {
+    let playback: Playback
+
+    var body: some View {
+        TimelineView(.periodic(from: playback.sampledAt, by: 1)) { context in
+            let elapsed = playback.elapsed(at: context.date)
+            HStack(spacing: 8) {
+                Text(Playback.timestamp(elapsed))
+                ProgressView(value: elapsed, total: playback.duration)
+                    .progressViewStyle(.linear).tint(.white)
+                Text(Playback.timestamp(playback.duration))
+            }
+            .font(.system(size: 11).monospacedDigit())
+            .foregroundStyle(.white.opacity(0.75))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Track progress")
+            .accessibilityValue("\(Playback.timestamp(elapsed)) of \(Playback.timestamp(playback.duration))")
+        }
+    }
+}
+
 struct Music: View {
     @ObservedObject var player: Spotify
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 5) {
             if player.connected {
                 HStack(spacing: 12) {
-                    Artwork(player: player, size: 44)
+                    Artwork(player: player, size: 38)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(player.title.isEmpty ? "Spotify" : player.title).fontWeight(.semibold)
                         Text(player.artist.isEmpty ? "Choose a track in Spotify" : player.artist).opacity(0.6)
                     }.lineLimit(1)
                     Spacer()
                 }
-                HStack(spacing: 18) {
-                    Icon(symbol: "backward.fill", label: "Previous") { player.refresh("previous track") }
-                    Icon(symbol: player.playing ? "pause.fill" : "play.fill", label: "Play or pause", size: 34) { player.refresh("playpause") }
-                    Icon(symbol: "forward.fill", label: "Next") { player.refresh("next track") }
+                if player.playback.duration > 0 {
+                    TrackProgress(playback: player.playback)
+                }
+                HStack(spacing: 20) {
+                    Icon(symbol: "backward.fill", label: "Previous") { player.send(.previous) }
+                    Icon(symbol: player.playback.playing ? "pause.fill" : "play.fill",
+                         label: player.playback.playing ? "Pause" : "Play", size: 36, action: player.toggle)
+                    Icon(symbol: "forward.fill", label: "Next") { player.send(.next) }
                 }
             } else {
                 Text(player.error.isEmpty ? "Control Spotify without leaving your work." : player.error)
@@ -79,7 +104,7 @@ struct Music: View {
                     player.refresh()
                 }.padding(9).background(.white.opacity(0.12), in: Capsule())
             }
-        }.frame(maxWidth: .infinity, maxHeight: .infinity).padding(10)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity).padding(.horizontal, 12).padding(.vertical, 6)
             .background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
     }
 }
