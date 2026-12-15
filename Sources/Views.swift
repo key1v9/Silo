@@ -20,6 +20,18 @@ extension View {
     }
 }
 
+private struct IconStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(Circle())
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
+            .opacity(configuration.isPressed ? 0.75 : 1)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
 struct Icon: View {
     let symbol: String
     let label: String
@@ -31,11 +43,22 @@ struct Icon: View {
             Image(systemName: symbol).font(.system(size: size * 0.4, weight: .semibold))
                 .frame(width: size, height: size)
                 .background(.white.opacity(hover ? 0.2 : 0.075), in: Circle())
-        }.onHover { hover = $0 }.help(label).accessibilityLabel(label)
+        }.buttonStyle(IconStyle()).onHover { hover = $0 }.help(label).accessibilityLabel(label)
+    }
+}
+
+private extension Model {
+    func selectMusic(_ selected: Bool, reduceMotion: Bool) {
+        let animate = expanded && !settings && !reduceMotion && NSApp.currentEvent?.type == .leftMouseUp
+        let slide = Animation.timingCurve(0.32, 0.72, 0, 1, duration: 0.23)
+        withAnimation(animate ? slide : nil) {
+            music = selected
+        }
     }
 }
 
 struct Pill: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject var m: Model
     @ObservedObject var player: Spotify
     var body: some View {
@@ -53,7 +76,7 @@ struct Pill: View {
             }.foregroundStyle(m.color).help("Drag to move · Click to expand or collapse")
             if player.connected {
                 Button {
-                    m.music = true
+                    m.selectMusic(true, reduceMotion: reduceMotion)
                     m.expand(true)
                 } label: { Artwork(player: player, size: 22) }
                 .help("Show Spotify")
@@ -70,6 +93,7 @@ struct Detail: View {
     @ObservedObject var m: Model
     @ObservedObject var player: Spotify
     @State private var confirm = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 12) {
@@ -137,26 +161,58 @@ struct Detail: View {
                     HStack(spacing: 2) {
                         tab("Tasks", false)
                         tab("Music", true)
-                    }.padding(3).background(.black.opacity(0.18), in: Capsule())
+                    }
+                    .background {
+                        GeometryReader { geo in
+                            let width = (geo.size.width - 2) / 2
+                            Capsule().fill(.white.opacity(0.14))
+                                .frame(width: width)
+                                .offset(x: m.music ? width + 2 : 0)
+                        }
+                    }
+                    .padding(3).background(.black.opacity(0.18), in: Capsule())
                 } else {
                     Text("Tasks").fontWeight(.semibold).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                if m.music && player.running {
-                    Music(player: player)
-                } else {
+                let showMusic = m.music && player.running
+                ZStack {
                     Tasks(m: m)
+                        .panelPage(active: !showMusic)
+                    if player.running {
+                        Music(player: player)
+                            .panelPage(active: showMusic)
+                    }
                 }
+                .background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
             }
-            Spacer(minLength: 0)
         }.font(.system(size: 12)).padding(16).frame(maxWidth: .infinity, maxHeight: .infinity)
             .glass(27).animation(.easeOut(duration: 0.15), value: m.settings)
     }
 
     func tab(_ title: String, _ isMusic: Bool) -> some View {
-        Button { m.music = isMusic } label: {
+        let selected = m.music == isMusic
+        return Button {
+            m.selectMusic(isMusic, reduceMotion: reduceMotion)
+        } label: {
             Text(title).frame(maxWidth: .infinity).frame(height: 26)
-                .background(.white.opacity(m.music == isMusic ? 0.12 : 0), in: Capsule())
                 .contentShape(Rectangle())
-        }.opacity(m.music == isMusic ? 1 : 0.6)
+        }
+        .opacity(selected ? 1 : 0.7)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+private extension View {
+    func panelPage(active: Bool) -> some View {
+        opacity(active ? 1 : 0)
+            .transaction(value: active) { transaction in
+                guard transaction.animation != nil else { return }
+                transaction.animation = active
+                    ? .easeOut(duration: 0.14).delay(0.055)
+                    : .easeOut(duration: 0.075)
+            }
+            .allowsHitTesting(active)
+            .disabled(!active)
+            .accessibilityHidden(!active)
     }
 }
