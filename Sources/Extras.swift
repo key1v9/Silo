@@ -33,11 +33,12 @@ struct Tasks: View {
                         Spacer()
                         Button { m.todos.removeAll { $0.id == todo.id } } label: {
                             Image(systemName: "xmark").foregroundStyle(.secondary)
-                        }.help("Remove task")
+                                .frame(width: 22, height: 22).contentShape(Rectangle())
+                        }.help("Remove task").accessibilityLabel("Remove \(todo.text)")
                     }.frame(height: 22)
                 }
             }
-        }.padding(12).background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
+        }.padding(12)
     }
 }
 
@@ -105,7 +106,6 @@ struct Music: View {
                 }.padding(9).background(.white.opacity(0.12), in: Capsule())
             }
         }.frame(maxWidth: .infinity, maxHeight: .infinity).padding(.horizontal, 12).padding(.vertical, 6)
-            .background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
     }
 }
 
