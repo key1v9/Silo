@@ -32,3 +32,18 @@ assert(playback.playing && playback.elapsed(at: start.addingTimeInterval(31)) ==
 assert(playback.elapsed(at: start.addingTimeInterval(40)) == 65)
 assert(Playback().elapsed(at: start) == 0)
 print("Playback tests passed")
+
+let screen = CGRect(x: 0, y: 0, width: 1440, height: 860)
+let pill = CGRect(x: 600, y: 600, width: 216, height: 38)
+var panel = Placement.panel(from: pill, in: screen)
+assert(panel.size == Placement.open && panel.midX == pill.midX && panel.maxY == pill.maxY)
+panel = Placement.panel(from: CGRect(x: 600, y: 10, width: 216, height: 38), in: screen)
+assert(panel.minY == 10)
+panel = Placement.panel(from: CGRect(x: 1224, y: 822, width: 216, height: 38), in: screen)
+assert(panel.maxX == 1440 && panel.maxY == 860)
+// Folding at the top of a moved panel and unfolding again must not shift it, even on the bottom edge.
+for moved in [CGRect(x: 40, y: 0, width: 352, height: 354), CGRect(x: 1088, y: 506, width: 352, height: 354)] {
+    assert(Placement.panel(from: Placement.pill(moved, width: 216, in: screen), in: screen) == moved)
+}
+assert(Placement.pill(pill, width: 187, in: screen).midX == pill.midX)
+print("Placement tests passed")
