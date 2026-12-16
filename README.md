@@ -16,9 +16,9 @@
   <a href="https://github.com/key1v9/Silo/issues">Report an issue</a>
 </p>
 
-![Silo’s floating countdown above the expanded panel, showing the third focus round, the next break, and two tasks](assets/silo.png)
+![Silo folded into a small countdown, and unfolded into its panel showing the third focus round, the next break, and two tasks](assets/silo.png)
 
-Silo sits above your windows as a small countdown. Drag it out of the way, click the time to open your tasks, or hide it from the menu bar while the clock keeps running. There’s no Dock icon, account, or subscription.
+Silo sits above your windows as a small countdown. Drag it out of the way, click the arrow to unfold your tasks, or hide it from the menu bar while the clock keeps running. There’s no Dock icon, account, or subscription.
 
 ## Install
 
@@ -56,8 +56,8 @@ Press **Play** to start 25 minutes of focus. A five-minute break starts automati
 
 | Action | How |
 | --- | --- |
-| Move the timer | Drag the countdown. |
-| Open or close the panel | Click the time or chevron. The panel stays open when you switch apps. Press Esc while Silo has focus to close it. |
+| Move the timer | Drag it from anywhere, including the buttons. |
+| Open or close the panel | Click the arrow or the time. The timer unfolds into the panel, which stays open when you switch apps. Press Esc while Silo has focus to close it. |
 | Add a task | Type in **Tasks** and press **Return**. Tasks stay until you remove them. |
 | Change the rhythm | Click the gear for 25/5, 50/10, custom durations, or the chime setting. Applying durations resets the cycle. |
 | Reset the cycle | Click **Stop**, then **Reset?** to confirm. |

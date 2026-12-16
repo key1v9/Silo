@@ -10,7 +10,7 @@ if grep -qs 'module SwiftBridging' "$inc/module.modulemap" && grep -qs 'module S
   echo "{ 'version': 0, 'roots': [{ 'type': 'file', 'name': '$(cd "$inc" && pwd -P)/module.modulemap', 'external-contents': '$PWD/.build/empty' }] }" > .build/overlay.yaml
   flags+=(-vfsoverlay "$PWD/.build/overlay.yaml")
 fi
-swiftc "${flags[@]}" Sources/Session.swift Sources/Playback.swift Tests/main.swift -o .build/tests
+swiftc "${flags[@]}" Sources/Session.swift Sources/Playback.swift Sources/Placement.swift Tests/main.swift -o .build/tests
 .build/tests
 app=.build/Silo.app
 if [[ ${1:-} == --dmg ]]; then
